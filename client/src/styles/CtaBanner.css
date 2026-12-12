@@ -1,0 +1,84 @@
+/* ===== CTA Banner (responsive) ===== */
+
+.cta-banner {
+  background-color: var(--color-dark);
+  padding: clamp(36px, 6vw, 56px) 0;
+}
+
+.cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.cta-text {
+  flex: 1 1 360px;
+}
+
+.cta-text h2 {
+  color: var(--color-white);
+  margin-bottom: 8px;
+}
+
+.cta-text p {
+  color: #cbd5e1;
+  margin: 0;
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Gold button so it stands out on navy */
+.cta-btn-gold {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+.cta-btn-gold:hover {
+  background-color: #e5a62a;
+  border-color: #e5a62a;
+  color: var(--color-dark);
+}
+
+/* The white outline button style is defined in HeroSlider.css, which loads
+   with the Home page. We repeat it here so other pages look right too. */
+.cta-actions .btn-light-custom {
+  display: inline-flex;
+  background-color: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  padding: 10px 26px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.cta-actions .btn-light-custom:hover {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+@media (max-width: 575px) {
+  .cta-content {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .cta-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+}

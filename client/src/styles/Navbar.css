@@ -1,0 +1,224 @@
+/* ===== Navbar Styles (responsive) ===== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ----- Top info bar ----- */
+.top-bar {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  padding: 6px 0;
+}
+
+.top-bar-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 24px;
+}
+
+.top-bar-content a,
+.top-bar-content span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-white);
+}
+
+.top-bar-content a:hover {
+  color: var(--color-accent);
+}
+
+/* ----- Main nav ----- */
+.main-nav {
+  background-color: var(--color-white);
+}
+
+.nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+  position: relative;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0; /* lets the logo shrink instead of pushing the button off screen */
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 0.8rem + 1.4vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.nav-logo:hover {
+  color: var(--color-text);
+}
+
+.logo-icon {
+  color: var(--color-primary);
+  font-size: 1.6em;
+  flex-shrink: 0;
+}
+
+/* Menu links (desktop) */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link-item {
+  display: block;
+  padding: 8px 12px;
+  color: var(--color-text);
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  border-radius: 6px;
+  transition: color 0.2s ease;
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+  color: var(--color-primary);
+}
+
+.nav-cta {
+  margin-left: 8px;
+  padding: 8px 18px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+/* Hamburger button: hidden on desktop */
+.menu-toggle {
+  display: none;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.6rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background-color: var(--color-primary-light);
+}
+
+/* ===== Responsive breakpoints ===== */
+
+/* Very large screens (1400px and wider) */
+@media (min-width: 1400px) {
+  .nav-link-item {
+    padding: 8px 16px;
+    font-size: 1rem;
+  }
+}
+
+/* Small laptops (1199px and below): slightly tighter links */
+@media (max-width: 1399px) and (min-width: 1200px) {
+  .nav-link-item {
+    padding: 8px 10px;
+    font-size: 0.92rem;
+  }
+}
+
+/* Tablets and phones (1199px and below): hamburger menu */
+@media (max-width: 1199px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none; /* hidden until the button is clicked */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--color-white);
+    padding: 8px 20px 20px;
+    box-shadow: var(--shadow-md);
+    border-top: 1px solid var(--color-border);
+    max-height: calc(100vh - 110px); /* menu scrolls if the screen is short */
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-link-item {
+    padding: 14px 8px;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+
+  .nav-cta {
+    margin: 16px 0 0;
+    padding: 12px 18px;
+    text-align: center;
+  }
+
+  .nav-logo {
+    font-size: 0.85rem;
+  }
+}
+
+/* Phones (767px and below) */
+@media (max-width: 767px) {
+  .nav-content {
+    min-height: 64px;
+  }
+
+  .top-bar-content {
+    justify-content: center;
+  }
+}
+
+/* Hide the top info bar on small phones */
+@media (max-width: 575px) {
+  .top-bar {
+    display: none;
+  }
+
+  .nav-links {
+    padding: 6px 16px 18px;
+    max-height: calc(100vh - 64px);
+  }
+}
+
+/* Very small phones (360px and below) */
+@media (max-width: 360px) {
+  .nav-content {
+    gap: 8px;
+  }
+
+  .nav-logo {
+    gap: 6px;
+  }
+}

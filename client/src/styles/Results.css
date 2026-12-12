@@ -1,0 +1,6 @@
+/* ===== Results Page ===== */
+
+/* Space around the message shown when there are no results */
+.section .text-muted {
+  padding: 20px 0;
+}

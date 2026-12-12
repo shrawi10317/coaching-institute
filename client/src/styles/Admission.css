@@ -1,0 +1,179 @@
+/* ===== Admission Page (responsive) ===== */
+
+/* ----- Form box ----- */
+.adm-form-box {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  border-radius: 14px;
+  padding: clamp(20px, 4vw, 36px);
+  box-shadow: var(--shadow-md);
+}
+
+.adm-form-box h2 {
+  margin-bottom: 4px;
+}
+
+.adm-note {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+
+/* Small heading that groups fields (Student / Parent) */
+.adm-group {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  padding-bottom: 8px;
+  margin: 22px 0 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.adm-form-box form .adm-group:first-child {
+  margin-top: 0;
+}
+
+.adm-form-box label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.adm-form-box input,
+.adm-form-box select,
+.adm-form-box textarea {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adm-form-box select {
+  cursor: pointer;
+}
+
+.adm-form-box textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.adm-form-box input:focus,
+.adm-form-box select:focus,
+.adm-form-box textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(47, 78, 196, 0.15);
+}
+
+/* Red border when a field has an error */
+.adm-form-box .has-error {
+  border-color: #dc2626;
+}
+
+.adm-form-box .field-error {
+  display: block;
+  margin-top: 4px;
+  color: #dc2626;
+  font-size: 0.82rem;
+}
+
+.adm-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+/* Message shown after a valid submit */
+.adm-success {
+  background-color: #fef9e7;
+  border: 1px solid var(--color-accent);
+  color: #7a5b0a;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+
+/* ----- Side panel ----- */
+.adm-side {
+  background-color: var(--color-dark);
+  color: #cbd5e1;
+  border-bottom: 4px solid var(--color-accent);
+  border-radius: 14px;
+  padding: clamp(20px, 4vw, 28px);
+}
+
+.adm-side h3 {
+  color: var(--color-white);
+  margin-bottom: 8px;
+}
+
+.adm-side p {
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+
+.adm-phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-accent);
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.adm-phone:hover {
+  color: var(--color-white);
+}
+
+.adm-side .adm-side-sub {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.adm-side ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.adm-side li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  font-size: 0.92rem;
+}
+
+.adm-side li svg {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Sticky on large screens so it stays beside a long form */
+@media (min-width: 992px) {
+  .adm-side {
+    position: sticky;
+    top: 110px;
+  }
+}
+
+@media (max-width: 575px) {
+  .adm-submit {
+    width: 100%;
+    justify-content: center;
+  }
+}

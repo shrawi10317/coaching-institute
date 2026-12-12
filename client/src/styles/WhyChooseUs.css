@@ -1,0 +1,54 @@
+/* ===== Why Choose Us (responsive) ===== */
+
+.reason-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  height: 100%;
+  padding: 22px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reason-card:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.reason-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--color-dark);
+  color: var(--color-accent);
+  font-size: 1.2rem;
+}
+
+.reason-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.reason-card p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.93rem;
+}
+
+@media (max-width: 575px) {
+  .reason-card {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .reason-icon {
+    width: 44px;
+    height: 44px;
+  }
+}

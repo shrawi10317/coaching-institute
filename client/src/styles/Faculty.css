@@ -1,0 +1,8 @@
+/* ===== Faculty Page ===== */
+
+/* Medium card size: stays centered and never grows too wide */
+.faculty-card {
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}

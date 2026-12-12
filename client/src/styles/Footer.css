@@ -1,0 +1,228 @@
+/* ===== Footer Styles (responsive) ===== */
+
+.site-footer {
+  background-color: var(--color-dark);
+  color: #cbd5e1;
+  margin-top: auto; /* pushes the footer to the bottom of short pages */
+}
+
+.footer-main {
+  padding: clamp(40px, 6vw, 64px) 0 20px;
+}
+
+.footer-col {
+  margin-bottom: 30px;
+}
+
+/* ----- Logo ----- */
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-white);
+  margin-bottom: 16px;
+}
+
+.footer-logo:hover {
+  color: var(--color-white);
+}
+
+.footer-logo-icon {
+  color: var(--color-accent);
+  font-size: 1.7em;
+  flex-shrink: 0;
+}
+
+.footer-about {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  max-width: 440px;
+  margin-bottom: 20px;
+}
+
+/* ----- Social icons ----- */
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-white);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-social a:hover {
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+}
+
+/* ----- Column headings ----- */
+.footer-heading {
+  color: var(--color-white);
+  font-size: 1.1rem;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  position: relative;
+}
+
+.footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 40px;
+  height: 2px;
+  background-color: var(--color-accent);
+}
+
+/* ----- Link lists ----- */
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-list li {
+  margin-bottom: 10px;
+}
+
+.footer-list a {
+  display: inline-block;
+  padding: 2px 0; /* bigger tap area on touch screens */
+  color: #cbd5e1;
+  font-size: 0.93rem;
+  transition: color 0.2s ease;
+}
+
+.footer-list a:hover {
+  color: var(--color-accent);
+}
+
+/* ----- Contact list ----- */
+.footer-contact {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+  overflow-wrap: anywhere; /* long addresses and emails never overflow */
+}
+
+.footer-contact svg {
+  color: var(--color-accent);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.footer-contact a {
+  color: #cbd5e1;
+  transition: color 0.2s ease;
+}
+
+.footer-contact a:hover {
+  color: var(--color-accent);
+}
+
+.footer-contact strong {
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+/* ----- Bottom copyright bar ----- */
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px 0;
+  font-size: 0.88rem;
+}
+
+.footer-bottom-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.footer-bottom a {
+  color: var(--color-accent);
+}
+
+.footer-bottom a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Responsive breakpoints ===== */
+
+/* Tablets (991px and below) */
+@media (max-width: 991px) {
+  .footer-about {
+    max-width: 100%;
+  }
+}
+
+/* Large phones and small tablets (767px and below) */
+@media (max-width: 767px) {
+  .footer-col {
+    margin-bottom: 24px;
+  }
+}
+
+/* Phones (575px and below) */
+@media (max-width: 575px) {
+  .footer-main {
+    padding-bottom: 6px;
+  }
+
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-bottom {
+    padding: 18px 0;
+  }
+}
+
+/* Very small phones (360px and below) */
+@media (max-width: 360px) {
+  .footer-heading {
+    font-size: 1rem;
+  }
+
+  .footer-list a,
+  .footer-contact li {
+    font-size: 0.88rem;
+  }
+}
+
+/* Very large screens (1400px and wider) */
+@media (min-width: 1400px) {
+  .footer-about,
+  .footer-list a,
+  .footer-contact li {
+    font-size: 1rem;
+  }
+}

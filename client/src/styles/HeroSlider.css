@@ -1,0 +1,368 @@
+/* ===== Full-Width Hero Slider (responsive) ===== */
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: clamp(540px, 80vh, 720px);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-dark));
+  touch-action: pan-y; /* allows vertical scrolling and leaves horizontal swipes free */
+}
+
+/* Every slide sits on top of the others; only .active is visible */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills the box without stretching the photo */
+}
+
+/* Navy overlay: darker on the left where the text sits */
+.slide-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 31, 77, 0.68) 0%,
+    rgba(15, 31, 77, 0.38) 50%,
+    rgba(15, 31, 77, 0.05) 100%
+  );
+}
+
+/* ----- Text area ----- */
+.slide-content-wrap {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.slide-content {
+  max-width: 640px;
+  color: var(--color-white);
+  padding: 0 clamp(12px, 5vw, 56px); /* keeps arrows away from the text */
+}
+
+.slide-badge {
+  display: inline-block;
+  max-width: 100%;
+  background-color: var(--color-accent);
+  color: var(--color-dark);
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: clamp(0.75rem, 0.7rem + 0.3vw, 0.88rem);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.slide-content h1 {
+  color: var(--color-white);
+  font-size: clamp(1.7rem, 1rem + 3.2vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.slide-content p {
+  color: #f1f5f9;
+  font-size: clamp(0.95rem, 0.9rem + 0.4vw, 1.12rem);
+  margin-bottom: 26px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+.slide-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+}
+
+.slide-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* White outline button for dark backgrounds */
+.btn-light-custom {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--color-white);
+  border: 2px solid var(--color-white);
+  padding: 10px 26px;
+  border-radius: var(--radius);
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.btn-light-custom:hover {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+/* Text slides up gently when a slide becomes active */
+.slide .slide-content {
+  transform: translateY(14px);
+  transition: transform 0.8s ease;
+}
+
+.slide.active .slide-content {
+  transform: translateY(0);
+}
+
+/* ----- Arrows ----- */
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.slider-arrow:hover {
+  background-color: var(--color-accent);
+}
+
+.slider-arrow.prev {
+  left: 16px;
+}
+
+.slider-arrow.next {
+  right: 16px;
+}
+
+/* ----- Dots ----- */
+.slider-dots {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.dot.active {
+  background-color: var(--color-accent);
+  width: 26px;
+  border-radius: 10px;
+}
+
+/* ===== Responsive breakpoints ===== */
+
+/* Very large screens (1400px and wider) */
+@media (min-width: 1400px) {
+  .slide-content {
+    max-width: 700px;
+  }
+}
+
+/* Small laptops and large tablets (1199px and below) */
+@media (max-width: 1199px) {
+  .slide-content {
+    max-width: 600px;
+  }
+}
+
+/* Tablets (991px and below) */
+@media (max-width: 991px) {
+  .hero-slider {
+    height: clamp(520px, 70vh, 640px);
+  }
+
+  .slide-content {
+    max-width: 560px;
+  }
+
+  .slider-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Slightly darker so text is clear over the whole photo */
+  .slide-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(15, 31, 77, 0.72) 0%,
+      rgba(15, 31, 77, 0.5) 60%,
+      rgba(15, 31, 77, 0.2) 100%
+    );
+  }
+}
+
+/* Phones (575px and below): photo on top, text below */
+@media (max-width: 575px) {
+  /* All slides share one grid cell, so the box grows to fit the tallest slide */
+  .hero-slider {
+    display: grid;
+    height: auto;
+    min-height: 0;
+    background: var(--color-dark);
+  }
+
+  .slide {
+    position: relative;
+    inset: auto;
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* The photo fills the screen width at a fixed shape (16:10) */
+  .slide-image {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  /* No dark tint on the photo; the text sits on its own navy block */
+  .slide-overlay {
+    display: none;
+  }
+
+  .slide-content-wrap {
+    display: block;
+    height: auto;
+    flex: 1;
+    padding: 22px 0 52px; /* extra bottom space for the dots */
+    background: var(--color-dark);
+  }
+
+  .slide-content {
+    max-width: 100%;
+    padding: 0 6px;
+  }
+
+  /* Smaller badge so it sits on one or two tidy lines */
+  .slide-badge {
+    border-radius: 10px;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    margin-bottom: 12px;
+  }
+
+  .slide-content h1 {
+    font-size: 1.55rem;
+    margin-bottom: 10px;
+  }
+
+  .slide-content p {
+    font-size: 0.93rem;
+    line-height: 1.55;
+    margin-bottom: 18px;
+  }
+
+  /* Two buttons side by side instead of stacked */
+  .slide-buttons {
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  .slide-buttons a {
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  /* Arrows are hidden on phones; the dots stay */
+   /* Arrows sit in the middle of the photo (the photo is 16:10, so its middle
+     is 31.25% of the screen width from the top of the slider) */
+  .slider-arrow {
+    top: 31.25vw;
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+    background-color: rgba(15, 31, 77, 0.55);
+    color: var(--color-white);
+  }
+
+  .slider-arrow:hover,
+  .slider-arrow:active {
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+  }
+
+  .slider-arrow.prev {
+    left: 10px;
+  }
+
+  .slider-arrow.next {
+    right: 10px;
+  }
+  .slider-dots {
+    bottom: 18px;
+  }
+}
+
+/* Very small phones (360px and below): buttons stack and fill the width */
+@media (max-width: 360px) {
+  .slide-buttons {
+    flex-wrap: wrap;
+  }
+
+  .slide-buttons a {
+    flex: 1 1 100%;
+  }
+}
+
+/* Phones turned sideways (short screens) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-slider {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .slide-content-wrap {
+    padding: 30px 0 56px;
+  }
+
+  .slide-content h1 {
+    font-size: 1.6rem;
+  }
+
+  .slide-content p {
+    margin-bottom: 16px;
+  }
+}
